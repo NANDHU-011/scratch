@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrivacySync — Automated Compliance Platform</title>
+    <meta name="description" content="Generate customized GDPR, CCPA and global privacy policies and terms of service powered by the Gemini AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+
+    <div class="app-container">
+
+        <!-- ── Header ── -->
+        <header>
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <h1>PrivacySync</h1>
+            </div>
+            <p class="header-sub">AI-Powered Privacy Compliance · GDPR · CCPA · Cross-Border</p>
+            <div class="badge-row">
+                <span class="badge">GDPR Ready</span>
+                <span class="badge">CCPA Compliant</span>
+                <span class="badge accent">Gemini Powered</span>
+            </div>
+        </header>
+
+        <!-- ── Step: API Key Setup ── -->
+        <section class="setup-section" id="setupSection">
+            <div class="card setup-card">
+                <div class="card-icon-header">
+                    <div class="card-icon">🔑</div>
+                    <div>
+                        <h2>Get Started</h2>
+                        <p class="subtitle">Connect your Gemini API key to enable document generation.</p>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="apiKey">Gemini API Key</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="apiKey" placeholder="AIzaSy..." autocomplete="off">
+                        <button class="eye-btn" id="toggleKey" title="Show/hide key">👁</button>
+                    </div>
+                    <p class="hint">Get your key at <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a></p>
+                </div>
+                <button class="primary-btn full-width" id="startBtn">
+                    <span>Launch Compliance Wizard</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+
+            <!-- Feature cards -->
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚖️</div>
+                    <h3>Multi-Jurisdictional</h3>
+                    <p>GDPR, CCPA, and global standards analyzed together.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Crafted</h3>
+                    <p>Gemini drafts legally precise clauses specific to your business.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Always Current</h3>
+                    <p>Regulatory guidance reflects the latest compliance landscape.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Wizard ── -->
+        <section class="wizard-section hidden" id="wizardSection">
+
+            <!-- Progress Bar -->
+            <div class="progress-bar-wrapper">
+                <div class="progress-bar" id="progressBar" style="width: 33.3%"></div>
+            </div>
+
+            <!-- Step indicators -->
+            <div class="wizard-steps">
+                <div class="step active" id="step1-indicator">
+                    <span class="step-num">1</span> Business
+                </div>
+                <div class="step" id="step2-indicator">
+                    <span class="step-num">2</span> Data
+                </div>
+                <div class="step" id="step3-indicator">
+                    <span class="step-num">3</span> Jurisdiction
+                </div>
+            </div>
+
+            <!-- Step 1: Business Info -->
+            <div class="card wizard-card" id="step1">
+                <div class="card-icon-header">
+                    <div class="card-icon">🏢</div>
+                    <div>
+                        <h2>Business Details</h2>
+                        <p class="subtitle">Tell us about your organization.</p>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="companyName">Company Name *</label>
+                    <input type="text" id="companyName" placeholder="Acme Corp">
+                </div>
+                <div class="input-group">
+                    <label for="industry">Industry / Sector</label>
+                    <select id="industry">
+                        <option value="E-Commerce">E-Commerce / Retail</option>
+                        <option value="SaaS / Software">SaaS / Software</option>
+                        <option value="Healthcare / MedTech">Healthcare / MedTech</option>
+                        <option value="Finance / Fintech">Finance / Fintech</option>
+                        <option value="Education / EdTech">Education / EdTech</option>
+                        <option value="Media / Publishing">Media / Publishing</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="companyWebsite">Website (optional)</label>
+                    <input type="text" id="companyWebsite" placeholder="https://www.example.com">
+                </div>
+                <div class="button-group right">
+                    <button class="primary-btn" onclick="nextStep(2)">
+                        Next: Data Practices
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Data Collection -->
+            <div class="card wizard-card hidden" id="step2">
+                <div class="card-icon-header">
+                    <div class="card-icon">🗄️</div>
+                    <div>
+                        <h2>Data Collection Practices</h2>
+                        <p class="subtitle">Select all categories of personal data you collect.</p>
+                    </div>
+                </div>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="dataPersonal" value="Personal Identifiers (name, email, phone, address)">
+                        <span class="custom-checkbox"></span>
+                        <div>
+                            <strong>Personal Identifiers</strong>
+                            <small>Name, email address, phone number, postal address</small>
+                        </div>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="dataFinancial" value="Financial Data (credit card, bank details, transaction history)">
+                        <span class="custom-checkbox"></span>
+                        <div>
+                            <strong>Financial Data</strong>
+                            <small>Credit cards, bank details, payment records</small>
+                        </div>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="dataUsage" value="Usage & Analytics Data (cookies, IP address, browsing behavior, device identifiers)">
+                        <span class="custom-checkbox"></span>
+                        <div>
+                            <strong>Usage & Analytics</strong>
+                            <small>Cookies, IP address, browsing behavior, device IDs</small>
+                        </div>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="dataHealth" value="Health / Medical Data (diagnoses, prescriptions, wellness data)">
+                        <span class="custom-checkbox"></span>
+                        <div>
+                            <strong>Health / Medical Data</strong>
+                            <small>Diagnoses, prescriptions, wellness information</small>
+                        </div>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="dataLocation" value="Precise Geolocation Data (GPS coordinates, real-time location)">
+                        <span class="custom-checkbox"></span>
+                        <div>
+                            <strong>Geolocation Data</strong>
+                            <small>GPS coordinates, real-time or historical location</small>
+                        </div>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="dataBiometric" value="Biometric Data (fingerprints, facial recognition, voiceprints)">
+                        <span class="custom-checkbox"></span>
+                        <div>
+                            <strong>Biometric Data</strong>
+                            <small>Fingerprints, facial recognition, voice prints</small>
+                        </div>
+                    </label>
+                </div>
+                <div class="button-group split">
+                    <button class="secondary-btn" onclick="prevStep(1)">← Back</button>
+                    <button class="primary-btn" onclick="nextStep(3)">
+                        Next: Jurisdiction
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Jurisdiction & Output -->
+            <div class="card wizard-card hidden" id="step3">
+                <div class="card-icon-header">
+                    <div class="card-icon">🌍</div>
+                    <div>
+                        <h2>Jurisdiction & Output</h2>
+                        <p class="subtitle">Select applicable regulations and the document type to generate.</p>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="jurGDPR" value="GDPR (European Union & UK)">
+                        <span class="custom-checkbox"></span>
+                        <div>
+                            <strong>🇪🇺 GDPR — EU & UK</strong>
+                            <small>General Data Protection Regulation</small>
+                        </div>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="jurCCPA" value="CCPA / CPRA (California, USA)">
+                        <span class="custom-checkbox"></span>
+                        <div>
+                            <strong>🇺🇸 CCPA / CPRA — California</strong>
+                            <small>California Consumer Privacy Act & Privacy Rights Act</small>
+                        </div>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="jurGlobal" value="General Global Privacy Standards (PIPEDA, LGPD, PDPA)">
+                        <span class="custom-checkbox"></span>
+                        <div>
+                            <strong>🌐 Global Standards</strong>
+                            <small>PIPEDA (Canada), LGPD (Brazil), PDPA (Thailand/Singapore)</small>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <label for="docType">Document to Generate</label>
+                    <select id="docType">
+                        <option value="privacy">Privacy Policy</option>
+                        <option value="terms">Terms of Service</option>
+                        <option value="both">Both — Privacy Policy + Terms of Service</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="extraContext">Additional Business Context (optional)</label>
+                    <textarea id="extraContext" rows="3" placeholder="e.g. We process EU customer payments via Stripe and use Google Analytics for user behavior tracking..."></textarea>
+                </div>
+
+                <div class="button-group split">
+                    <button class="secondary-btn" onclick="prevStep(2)">← Back</button>
+                    <button class="primary-btn generate-btn" id="generateBtn">
+                        <span>⚡ Generate Documents</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Result Section ── -->
+        <section class="result-section hidden" id="resultSection">
+            <div class="result-toolbar">
+                <div class="result-toolbar-left">
+                    <div class="result-doc-icon">📄</div>
+                    <div>
+                        <h2 id="docTitleDisplay">Generated Document</h2>
+                        <p class="subtitle" id="resultMeta">Powered by Gemini AI</p>
+                    </div>
+                </div>
+                <div class="result-toolbar-actions">
+                    <button class="secondary-btn small" id="restartBtn">🔁 New Document</button>
+                    <button class="secondary-btn small" id="copyBtn">📋 Copy</button>
+                    <button class="primary-btn small" id="downloadBtn">⬇️ Download</button>
+                </div>
+            </div>
+
+            <div class="card result-card">
+                <div id="loadingIndicator" class="hidden">
+                    <div class="loading-animation">
+                        <div class="spinner"></div>
+                        <div class="loading-text">
+                            <p>Analyzing regulatory requirements...</p>
+                            <p class="loading-sub">Gemini is drafting your compliance documents</p>
+                        </div>
+                    </div>
+                    <div class="steps-progress">
+                        <div class="gen-step active" id="gs1">📋 Reviewing jurisdiction rules</div>
+                        <div class="gen-step" id="gs2">✍️ Drafting policy clauses</div>
+                        <div class="gen-step" id="gs3">✅ Formatting final document</div>
+                    </div>
+                </div>
+                <div id="documentContent" class="markdown-body"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
